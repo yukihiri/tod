@@ -1,0 +1,622 @@
+/* =========================================================
+   テーマ（ライト / ダークは OS の設定に追従）
+   ========================================================= */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #f7f6f3;
+  --text: #1d1f23;
+  --muted: #646a73;
+  --border: #e4e2dc;
+  --control-border: #8a9099;
+
+  --accent: #3b5bdb;
+  --accent-hover: #3249b8;
+  --accent-soft: #e9eefc;
+  --on-accent: #ffffff;
+
+  --success: #2f9e44;
+  --warn: #a0480a;
+  --warn-soft: #fdf1e3;
+  --danger: #c92a2a;
+  --danger-soft: #fdeaea;
+
+  --toast-bg: #1f2329;
+  --toast-text: #ffffff;
+  --toast-action: #a5b8ff;
+  --toast-hover: rgb(255 255 255 / 12%);
+
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+
+  --shadow: 0 1px 2px rgb(16 24 40 / 4%), 0 12px 32px -12px rgb(16 24 40 / 14%);
+  --radius: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+          "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --surface: #1b1e24;
+    --surface-2: #22262d;
+    --text: #e6e8eb;
+    --muted: #9ba1ab;
+    --border: #2c3038;
+    --control-border: #6b727d;
+
+    --accent: #8ea2f5;
+    --accent-hover: #a7b7f8;
+    --accent-soft: #262e4a;
+    --on-accent: #0d1020;
+
+    --success: #69db7c;
+    --warn: #f5b25c;
+    --warn-soft: #3a2a14;
+    --danger: #ff8a8a;
+    --danger-soft: #3d1e1e;
+
+    --toast-bg: #e8eaee;
+    --toast-text: #14161a;
+    --toast-action: #2f47b0;
+    --toast-hover: rgb(0 0 0 / 8%);
+
+    --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102a16' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px -12px rgb(0 0 0 / 50%);
+  }
+}
+
+/* =========================================================
+   ベース
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* display を指定した要素でも hidden 属性で確実に隠す */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   レイアウト
+   ========================================================= */
+.app {
+  width: min(100% - 32px, 640px);
+  margin-inline: auto;
+  padding-block: clamp(24px, 8vh, 72px) 120px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.today {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+/* =========================================================
+   フォーム部品
+   ========================================================= */
+.field {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.field::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.field:hover {
+  border-color: var(--control-border);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface);
+}
+
+.btn-small {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+}
+
+.btn-link {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: inherit;
+}
+
+.btn-link:hover {
+  color: var(--danger);
+  text-decoration: underline;
+}
+
+/* 丸いチェックボックス */
+.check {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--control-border);
+  border-radius: 50%;
+  background: var(--surface) center / 14px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.check:hover {
+  border-color: var(--success);
+}
+
+.check:active {
+  transform: scale(0.9);
+}
+
+.check:checked {
+  border-color: var(--success);
+  background-color: var(--success);
+  background-image: var(--check-icon);
+}
+
+.check:indeterminate {
+  border-color: var(--success);
+  background-image: linear-gradient(var(--success), var(--success));
+  background-size: 10px 2px;
+}
+
+/* =========================================================
+   新規タスク入力
+   ========================================================= */
+.new-todo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+}
+
+.new-todo-title {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.new-todo-due {
+  flex: 0 1 auto;
+  color: var(--muted);
+}
+
+/* =========================================================
+   ツールバー（一括完了・進捗）
+   ========================================================= */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.toggle-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.progress-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  width: 120px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--success);
+  transition: width 0.3s ease;
+}
+
+/* =========================================================
+   タスク一覧
+   ========================================================= */
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 10px 8px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.todo-item:first-child {
+  border-top: 0;
+}
+
+.todo-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.todo-title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: color 0.15s;
+}
+
+.todo-item.completed .todo-title {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.todo-due {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.todo-due.due-today,
+.todo-due.overdue {
+  padding: 0 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.todo-due.due-today {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.todo-due.overdue {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.icon-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.todo-item:hover .icon-btn,
+.todo-item:focus-within .icon-btn {
+  opacity: 1;
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.icon-btn.delete:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* タッチ端末ではホバーできないので常に表示 */
+@media (hover: none) {
+  .icon-btn {
+    opacity: 1;
+  }
+}
+
+/* 編集モード */
+.todo-item.editing {
+  padding: 10px;
+  background: var(--surface-2);
+}
+
+.edit-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.edit-title {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.edit-title,
+.edit-due {
+  background: var(--surface);
+}
+
+/* 空の状態 */
+.empty {
+  margin: 0;
+  padding: 48px 24px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================================================
+   フッター（件数・絞り込み・一括削除）
+   ========================================================= */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px 10px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.todo-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filters a {
+  display: block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.filters a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.filters a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hint {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* =========================================================
+   トースト（削除の取り消し）
+   ========================================================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px 8px 8px 18px;
+  border-radius: 12px;
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+  font-size: 0.9rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0s linear 0.2s;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+.toast-message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toast-undo {
+  flex: none;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--toast-action);
+  font-weight: 700;
+}
+
+.toast-undo:hover {
+  background: var(--toast-hover);
+}
+
+.toast :focus-visible {
+  outline-color: var(--toast-action);
+}
+
+/* =========================================================
+   レスポンシブ / 動きを減らす設定
+   ========================================================= */
+@media (max-width: 480px) {
+  .new-todo-due {
+    flex: 1 1 auto;
+  }
+
+  .progress {
+    width: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

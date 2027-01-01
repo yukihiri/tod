@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="シンプルで使いやすい Todo アプリ">
+  <title>Todo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Todo</h1>
+      <time class="today" id="today"></time>
+    </header>
+
+    <form class="card new-todo" id="new-todo-form" autocomplete="off">
+      <label class="visually-hidden" for="new-todo-title">新しいタスク</label>
+      <input class="field new-todo-title" id="new-todo-title" type="text" maxlength="200"
+             placeholder="やることを入力して Enter" autofocus>
+      <label class="visually-hidden" for="new-todo-due">期限（任意）</label>
+      <input class="field new-todo-due" id="new-todo-due" type="date" title="期限（任意）">
+      <button class="btn btn-primary" type="submit">追加</button>
+    </form>
+
+    <section class="card list-card" aria-label="タスク">
+      <div class="toolbar" id="toolbar" hidden>
+        <label class="toggle-all">
+          <input class="check" id="toggle-all" type="checkbox">
+          <span>すべて完了</span>
+        </label>
+        <div class="progress-summary">
+          <span id="progress-text"></span>
+          <div class="progress" id="progress" role="progressbar" aria-label="完了率"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-label="タスク一覧"></ul>
+      <p class="empty" id="empty-message" hidden></p>
+
+      <footer class="footer" id="footer" hidden>
+        <span class="todo-count" id="todo-count" aria-live="polite"></span>
+        <nav aria-label="表示の絞り込み">
+          <ul class="filters">
+            <li><a href="#/" data-filter="all">すべて</a></li>
+            <li><a href="#/active" data-filter="active">未完了</a></li>
+            <li><a href="#/completed" data-filter="completed">完了済み</a></li>
+          </ul>
+        </nav>
+        <button class="btn-link clear-completed" id="clear-completed" type="button" hidden>完了済みを削除</button>
+      </footer>
+    </section>
+
+    <p class="hint" id="hint" hidden>タスク名をダブルクリックで編集 ・ Esc でキャンセル</p>
+
+    <noscript><p class="empty">このアプリを使うには JavaScript を有効にしてください。</p></noscript>
+  </main>
+
+  <div class="toast" id="toast" role="status">
+    <span class="toast-message" id="toast-message"></span>
+    <button class="toast-undo" id="toast-undo" type="button">元に戻す</button>
+  </div>
+</body>
+</html>
