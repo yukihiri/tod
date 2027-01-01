@@ -3,6 +3,11 @@
 ビルド不要のシンプルな Todo アプリです（HTML / CSS / JavaScript のみ）。
 Playwright による E2E テスト付き。
 
+**デモ: https://yukihiri.github.io/tod/**
+
+`main` に push すると GitHub Actions がテストを実行し、成功したら `public/` を GitHub Pages に公開します
+（`.github/workflows/deploy.yml`）。
+
 ## 機能
 
 - タスクの追加（Enter または「追加」ボタン）・期限日の設定（任意）
