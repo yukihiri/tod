@@ -1,0 +1,4 @@
+# Vercel には公開するファイル（public/）と設定だけを送る
+/*
+!/public
+!/vercel.json
